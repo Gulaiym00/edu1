@@ -1,0 +1,585 @@
+@use '@/styles/variables' as *;
+
+.page {
+  padding: 140px 0 80px;
+  background: $bg;
+  min-height: 100vh;
+}
+
+.card {
+  background: $white;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  padding: $space-xl;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $primary-light;
+  margin-bottom: $space-xs;
+  font-weight: 600;
+}
+
+.title {
+  font-family: $font-display;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  color: $text;
+  margin-bottom: $space-xl;
+}
+
+.alert,
+.empty,
+.hint {
+  color: $text-muted;
+  font-size: 0.9rem;
+}
+
+.authCard {
+  max-width: 520px;
+  text-align: center;
+}
+
+.authText {
+  color: $text-muted;
+  line-height: 1.65;
+  margin-bottom: $space-lg;
+}
+
+.authBtn {
+  padding: 12px $space-xl;
+  border: none;
+  border-radius: $radius-full;
+  background: $primary;
+  color: $white;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: $transition;
+
+  &:hover {
+    background: $primary-dark;
+    transform: translateY(-1px);
+  }
+}
+
+.errorActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-sm;
+  margin-top: $space-md;
+}
+
+.authBtnSecondary {
+  padding: 12px $space-xl;
+  border: 1px solid $border;
+  border-radius: $radius-full;
+  background: transparent;
+  color: $text;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: $transition;
+
+  &:hover {
+    border-color: $primary;
+    color: $primary;
+  }
+}
+
+.hint {
+  margin-bottom: $space-md;
+  line-height: 1.5;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+  gap: $space-xl;
+  align-items: start;
+
+  @media (max-width: $bp-lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.leftColumn,
+.rightColumn {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+}
+
+.rightColumn {
+  position: sticky;
+  top: 110px;
+
+  @media (max-width: $bp-lg) {
+    position: static;
+  }
+}
+
+.panel,
+.profileCard,
+.chatCard {
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: $space-lg;
+  background: $white;
+}
+
+.profileCard {
+  box-shadow: 0 10px 30px rgba($primary-dark, 0.05);
+}
+
+.chatCard {
+  background: linear-gradient(180deg, rgba($primary, 0.03), $white);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+  margin-bottom: $space-lg;
+  padding-bottom: $space-md;
+  border-bottom: 1px solid $border;
+}
+
+.avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, $primary, $primary-light);
+  color: $white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: $font-display;
+  font-size: 1.5rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.headInfo {
+  flex: 1;
+}
+
+.name {
+  font-family: $font-display;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: $text;
+  margin-bottom: 4px;
+}
+
+.email {
+  color: $text-muted;
+  font-size: 0.9375rem;
+  margin-bottom: 8px;
+}
+
+.roleBadge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: $radius-full;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: rgba($primary, 0.1);
+  color: $primary;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-md;
+
+  @media (max-width: $bp-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.statItem {
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: $space-md;
+  text-align: center;
+}
+
+.statValue {
+  display: block;
+  font-family: $font-display;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: $primary;
+}
+
+.statLabel {
+  font-size: 0.8125rem;
+  color: $text-muted;
+}
+
+.sectionTitle {
+  font-family: $font-display;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: $text;
+  margin-bottom: $space-md;
+}
+
+.formGrid {
+  display: grid;
+  gap: $space-sm;
+  margin-bottom: $space-md;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.formLabel {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: $text;
+}
+
+.input {
+  height: 42px;
+  border: 1px solid $border;
+  border-radius: $radius-sm;
+  padding: 0 12px;
+  font-size: 0.9375rem;
+  outline: none;
+  transition: $transition;
+  width: 100%;
+
+  &:focus {
+    border-color: $primary;
+    box-shadow: 0 0 0 3px rgba($primary, 0.12);
+  }
+
+  &:disabled {
+    background: $surface;
+    color: $text-muted;
+  }
+}
+
+.success {
+  color: $primary;
+  font-size: 0.875rem;
+  margin-bottom: $space-sm;
+}
+
+.error {
+  color: #dc2626;
+  font-size: 0.875rem;
+  margin-bottom: $space-sm;
+}
+
+.btnPrimary {
+  padding: 10px $space-lg;
+  background: $primary;
+  border: none;
+  border-radius: $radius-full;
+  color: $white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: $transition;
+
+  &:hover:not(:disabled) {
+    background: $primary-dark;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.btnOutline {
+  padding: 10px $space-lg;
+  border: 1px solid $primary;
+  border-radius: $radius-full;
+  background: transparent;
+  color: $primary;
+  font-weight: 600;
+  cursor: pointer;
+  transition: $transition;
+
+  &:hover {
+    background: rgba($primary, 0.08);
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-sm;
+}
+
+.logoutRow {
+  margin-top: $space-xl;
+  padding-top: $space-lg;
+  border-top: 1px solid $border;
+}
+
+.btnLogout {
+  padding: 10px $space-lg;
+  border: 1px solid #dc2626;
+  border-radius: $radius-full;
+  background: transparent;
+  color: #dc2626;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: $transition;
+
+  &:hover {
+    background: rgba(#dc2626, 0.08);
+  }
+}
+
+.list,
+.progressList,
+.reviewList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
+.listItem {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  padding: 10px 12px;
+  background: $surface;
+  border-radius: $radius-sm;
+  color: $text;
+  font-size: 0.9375rem;
+}
+
+.listTitle {
+  flex: 1;
+}
+
+.listThumb {
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-sm;
+  object-fit: cover;
+}
+
+.progressItem {
+  padding: $space-md;
+  background: $surface;
+  border-radius: $radius-md;
+  border: 1px solid $border;
+}
+
+.progressHead {
+  display: flex;
+  justify-content: space-between;
+  gap: $space-sm;
+  margin-bottom: $space-xs;
+  font-size: 0.9375rem;
+}
+
+.progressBar {
+  height: 8px;
+  background: rgba($primary, 0.12);
+  border-radius: $radius-full;
+  overflow: hidden;
+  margin-bottom: $space-sm;
+
+  span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, $primary, $primary-light);
+    border-radius: inherit;
+  }
+}
+
+.smallBtn {
+  border: 1px solid $primary;
+  background: rgba($primary, 0.08);
+  color: $primary;
+  border-radius: $radius-full;
+  padding: 6px 12px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: $transition;
+
+  &:hover:not(:disabled) {
+    background: $primary;
+    color: $white;
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.reviewCard {
+  padding: $space-md;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  background: $surface;
+}
+
+.reviewTitle {
+  font-weight: 700;
+  margin-bottom: $space-sm;
+}
+
+.starRow {
+  display: flex;
+  gap: 4px;
+  margin-bottom: $space-sm;
+}
+
+.starBtn {
+  border: none;
+  background: transparent;
+  font-size: 1.35rem;
+  color: #d1d5db;
+  cursor: pointer;
+  padding: 0;
+}
+
+.starBtnActive {
+  color: #f59e0b;
+}
+
+.reviewTextarea {
+  width: 100%;
+  min-height: 88px;
+  border: 1px solid $border;
+  border-radius: $radius-sm;
+  padding: 10px 12px;
+  font-size: 0.9375rem;
+  resize: vertical;
+  margin-bottom: $space-sm;
+
+  &:focus {
+    outline: none;
+    border-color: $primary;
+    box-shadow: 0 0 0 3px rgba($primary, 0.12);
+  }
+}
+
+.chatTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-xs;
+  margin-bottom: $space-sm;
+}
+
+.chatTab {
+  border: 1px solid $border;
+  background: $white;
+  color: $text-muted;
+  border-radius: $radius-full;
+  padding: 6px 12px;
+  font-size: 0.8125rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: $space-xs;
+}
+
+.chatTabActive {
+  border-color: $primary;
+  color: $primary;
+  background: rgba($primary, 0.08);
+}
+
+.chatSubtitle {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  color: $text-muted;
+  font-size: 0.85rem;
+  margin-bottom: $space-sm;
+
+  p {
+    margin: 0;
+    line-height: 1.45;
+  }
+}
+
+.chatMessages {
+  max-height: 280px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+  margin-bottom: $space-sm;
+  padding-right: 4px;
+}
+
+.chatMessage {
+  display: flex;
+  gap: $space-sm;
+  padding: 10px 12px;
+  border-radius: $radius-md;
+  font-size: 0.9rem;
+
+  p {
+    margin: 4px 0 0;
+    line-height: 1.45;
+  }
+}
+
+.chatMessageBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.chatStudentAvatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba($primary, 0.15);
+  color: $primary;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.chatMessageTeacher {
+  background: rgba(#2563eb, 0.08);
+  border: 1px solid rgba(#2563eb, 0.15);
+}
+
+.chatMessageStudent {
+  background: rgba($primary, 0.08);
+  border: 1px solid rgba($primary, 0.12);
+}
+
+.chatMessageMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: $space-sm;
+  font-size: 0.78rem;
+  color: $text-muted;
+}
+
+.chatComposer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: $space-sm;
+  align-items: center;
+}

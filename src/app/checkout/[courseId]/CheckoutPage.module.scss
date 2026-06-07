@@ -1,0 +1,256 @@
+@use '@/styles/variables' as *;
+
+.page {
+  padding: 140px 0 80px;
+  background: $bg;
+  min-height: 100vh;
+}
+
+.card {
+  background: $white;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  padding: $space-xl;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $primary-light;
+  margin-bottom: $space-xs;
+  font-weight: 600;
+}
+
+.title {
+  font-family: $font-display;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  color: $text;
+  margin-bottom: $space-lg;
+}
+
+.coursePreview {
+  display: flex;
+  gap: $space-md;
+  padding: $space-md;
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  margin-bottom: $space-lg;
+
+  @media (max-width: $bp-sm) {
+    flex-direction: column;
+  }
+}
+
+.thumb {
+  width: 120px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: $radius-sm;
+  flex-shrink: 0;
+}
+
+.thumbPlaceholder {
+  width: 120px;
+  height: 90px;
+  border-radius: $radius-sm;
+  background: linear-gradient(135deg, rgba($primary, 0.15), rgba($primary-light, 0.25));
+  flex-shrink: 0;
+}
+
+.courseInfo {
+  flex: 1;
+}
+
+.courseTitle {
+  font-family: $font-display;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: $text;
+  margin-bottom: 4px;
+}
+
+.courseMeta {
+  font-size: 0.875rem;
+  color: $text-muted;
+  margin-bottom: $space-xs;
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+}
+
+.coursePrice {
+  font-family: $font-display;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: $primary;
+}
+
+.summary {
+  border-top: 1px solid $border;
+  padding-top: $space-md;
+  margin-bottom: $space-lg;
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: $space-sm;
+  font-size: 0.9375rem;
+  color: $text-muted;
+}
+
+.summaryTotal {
+  display: flex;
+  justify-content: space-between;
+  font-family: $font-display;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: $text;
+  padding-top: $space-sm;
+  border-top: 1px dashed $border;
+}
+
+.alert {
+  padding: $space-md;
+  border-radius: $radius-md;
+  background: rgba($primary, 0.08);
+  border: 1px solid rgba($primary, 0.2);
+  color: $primary;
+  margin-bottom: $space-md;
+  font-size: 0.9375rem;
+}
+
+.error {
+  color: #dc2626;
+  margin-bottom: $space-md;
+  font-size: 0.875rem;
+}
+
+.payHint {
+  font-size: 0.875rem;
+  color: $text-muted;
+  margin-bottom: $space-md;
+  line-height: 1.5;
+}
+
+.paymentForm {
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: $space-lg;
+  background: $surface;
+  margin-bottom: $space-lg;
+}
+
+.paymentTitle {
+  font-family: $font-display;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: $text;
+  margin-bottom: $space-md;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: $space-sm;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-sm;
+
+  @media (max-width: $bp-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.formLabel {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: $text;
+}
+
+.input {
+  width: 100%;
+  height: 42px;
+  border: 1px solid $border;
+  border-radius: $radius-sm;
+  padding: 0 12px;
+  font-size: 0.9375rem;
+  color: $text;
+  background: $white;
+  outline: none;
+  transition: $transition;
+
+  &:focus {
+    border-color: $primary;
+    box-shadow: 0 0 0 3px rgba($primary, 0.12);
+  }
+}
+
+.actions {
+  display: flex;
+  gap: $space-sm;
+  flex-wrap: wrap;
+}
+
+.btnPrimary {
+  flex: 1;
+  min-width: 180px;
+  padding: 12px $space-lg;
+  background: $primary;
+  border: none;
+  border-radius: $radius-full;
+  color: $white;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: $transition;
+
+  &:hover:not(:disabled) {
+    background: $primary-dark;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.btnSecondary {
+  padding: 12px $space-lg;
+  border: 1px solid $border;
+  border-radius: $radius-full;
+  background: transparent;
+  color: $text;
+  font-weight: 500;
+  cursor: pointer;
+  transition: $transition;
+
+  &:hover {
+    border-color: $primary;
+    color: $primary;
+  }
+}
+
+.success {
+  text-align: center;
+  padding: $space-xl 0;
+
+  h2 {
+    font-family: $font-display;
+    color: $text;
+    margin-bottom: $space-sm;
+  }
+
+  p {
+    color: $text-muted;
+    margin-bottom: $space-lg;
+  }
+}

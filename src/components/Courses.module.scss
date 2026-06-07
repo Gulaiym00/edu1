@@ -1,0 +1,451 @@
+@use '@/styles/variables' as *;
+
+.courses {
+  padding: $space-4xl 0;
+  background: $surface;
+}
+
+.coursesPage {
+  padding-top: 140px;
+  min-height: 100vh;
+}
+
+.sectionHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: $space-2xl;
+
+  @media (max-width: $bp-md) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $space-md;
+  }
+}
+
+.eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: $primary-light;
+  margin-bottom: $space-sm;
+}
+
+.sectionTitle {
+  font-family: $font-display;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+  color: $text;
+
+  em {
+    font-style: italic;
+    color: $primary;
+  }
+}
+
+.viewAll {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-xs;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: $primary;
+  transition: $transition;
+  white-space: nowrap;
+  background: none;
+  border: none;
+
+  svg {
+    transition: $transition;
+  }
+
+  &:hover {
+    gap: $space-sm;
+
+    svg {
+      transform: translateX(4px);
+    }
+  }
+}
+
+.tabs {
+  display: flex;
+  gap: $space-sm;
+  margin-bottom: $space-xl;
+  flex-wrap: wrap;
+}
+
+.tab {
+  padding: 8px 20px;
+  border-radius: $radius-full;
+  border: 1.5px solid $border;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: $text-muted;
+  background: $white;
+  transition: $transition;
+  cursor: pointer;
+
+  &.active,
+  &:hover {
+    background: $primary;
+    border-color: $primary;
+    color: $white;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-lg;
+
+  @media (max-width: $bp-lg) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: $bp-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: $white;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  transition: $transition;
+  border: 1px solid transparent;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba($primary-dark, 0.1);
+    border-color: rgba($primary-light, 0.2);
+
+    .card__img img {
+      transform: scale(1.05);
+    }
+  }
+
+  &__img {
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+
+    img,
+    .card__image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: $transition-slow;
+    }
+
+    &-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba($primary-dark, 0.3), transparent);
+    }
+  }
+
+  &__badge {
+    position: absolute;
+    top: $space-md;
+    left: $space-md;
+    padding: 4px 12px;
+    background: rgba($white, 0.95);
+    border-radius: $radius-full;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: $primary;
+  }
+
+  &__wishlist {
+    position: absolute;
+    top: $space-md;
+    right: $space-md;
+    width: 32px;
+    height: 32px;
+    background: rgba($white, 0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    transition: $transition;
+    font-size: 1rem;
+
+    &:hover {
+      transform: scale(1.15);
+    }
+  }
+
+  &__body {
+    padding: $space-lg;
+  }
+
+  &__category {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: $primary-light;
+    margin-bottom: $space-sm;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: $text;
+    line-height: 1.3;
+    margin-bottom: $space-sm;
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-sm $space-md;
+    margin-bottom: $space-md;
+  }
+
+  &__metaItem {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.8125rem;
+    color: $text-muted;
+
+    svg {
+      flex-shrink: 0;
+    }
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: $space-md;
+    border-top: 1px solid $border;
+  }
+
+  &__instructor {
+    display: flex;
+    align-items: center;
+    gap: $space-sm;
+  }
+
+  &__avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, $primary, $primary-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: $white;
+  }
+
+  &__instructorName {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: $text-muted;
+  }
+
+  &__price {
+    font-family: $font-display;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: $text;
+
+    &--free {
+      color: $primary-light;
+    }
+  }
+
+  &__rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: $text;
+
+    &-star {
+      color: #F5A623;
+    }
+  }
+
+  &__actions {
+    margin-top: $space-md;
+    display: flex;
+    flex-direction: column;
+    gap: $space-xs;
+  }
+
+  &__enrollBtn {
+    width: 100%;
+    padding: 10px $space-md;
+    border-radius: $radius-md;
+    border: 1px solid $primary;
+    background: rgba($primary, 0.08);
+    color: $primary;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: $transition;
+    cursor: pointer;
+
+    &:hover {
+      background: $primary;
+      color: $white;
+    }
+  }
+
+  &__enrollBtnActive {
+    background: $primary;
+    color: $white;
+  }
+
+  &__loginHint {
+    font-size: 0.75rem;
+    color: $text-muted;
+  }
+
+  &__loginLink {
+    border: none;
+    background: none;
+    padding: 0;
+    color: $primary;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+}
+
+// Placeholder image gradient bg
+.imgPlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+
+  &--1 { background: linear-gradient(135deg, #E8F5E9, #C8E6C9); }
+  &--2 { background: linear-gradient(135deg, #FFF3E0, #FFE0B2); }
+  &--3 { background: linear-gradient(135deg, #E3F2FD, #BBDEFB); }
+  &--4 { background: linear-gradient(135deg, #FCE4EC, #F8BBD0); }
+  &--5 { background: linear-gradient(135deg, #F3E5F5, #E1BEE7); }
+  &--6 { background: linear-gradient(135deg, #E0F7FA, #B2EBF2); }
+}
+
+.statusMessage {
+  margin-bottom: $space-md;
+  color: $text-muted;
+}
+
+.statusHint {
+  margin-bottom: $space-md;
+  padding: $space-sm $space-md;
+  border-radius: $radius-sm;
+  background: rgba($primary, 0.08);
+  color: $primary;
+  font-size: 0.875rem;
+}
+
+.statusError {
+  margin-bottom: $space-md;
+  color: #dc2626;
+}
+
+.skeletonCard {
+  background: $white;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  border: 1px solid $border;
+}
+
+.skeletonImage {
+  height: 200px;
+  background: linear-gradient(90deg, $surface 25%, rgba($white, 0.8) 50%, $surface 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+.skeletonBody {
+  padding: $space-lg;
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
+.skeletonLine {
+  height: 14px;
+  border-radius: $radius-sm;
+  background: linear-gradient(90deg, $surface 25%, rgba($white, 0.8) 50%, $surface 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+.skeletonLineShort {
+  width: 40%;
+}
+
+.skeletonLineMedium {
+  width: 70%;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.statePanel {
+  text-align: center;
+  padding: $space-2xl $space-lg;
+  background: $white;
+  border: 1px dashed $border;
+  border-radius: $radius-lg;
+}
+
+.stateTitle {
+  font-family: $font-display;
+  font-size: 1.25rem;
+  color: $text;
+  margin-bottom: $space-sm;
+}
+
+.stateText {
+  color: $text-muted;
+  margin: 0 0 $space-lg;
+  line-height: 1.6;
+  max-width: 420px;
+  margin-inline: auto;
+}
+
+.stateBtn {
+  padding: 10px $space-lg;
+  border-radius: $radius-full;
+  border: none;
+  background: $primary;
+  color: $white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: $transition;
+
+  &:hover:not(:disabled) {
+    background: $primary-dark;
+  }
+
+  &:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+}

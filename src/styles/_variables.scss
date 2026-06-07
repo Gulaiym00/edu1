@@ -1,0 +1,46 @@
+// Colors
+$primary: #2D6A4F;
+$primary-light: #52B788;
+$primary-dark: #1B4332;
+$accent: #F4A261;
+$accent-light: #FFDDD2;
+$bg: #FAFAF8;
+$bg-dark: #0D1F1A;
+$text: #1A2E25;
+$text-muted: #6B8F7A;
+$white: #FFFFFF;
+$surface: #F0F5F2;
+$border: #D4E6DC;
+
+// Typography
+$font-display: 'Playfair Display', Georgia, serif;
+$font-body: 'DM Sans', sans-serif;
+$font-mono: 'JetBrains Mono', monospace;
+
+// Spacing
+$space-xs: 4px;
+$space-sm: 8px;
+$space-md: 16px;
+$space-lg: 24px;
+$space-xl: 40px;
+$space-2xl: 64px;
+$space-3xl: 96px;
+$space-4xl: 128px;
+
+// Breakpoints
+$bp-sm: 640px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;
+$bp-2xl: 1440px;
+
+// Radius
+$radius-sm: 8px;
+$radius-md: 16px;
+$radius-lg: 24px;
+$radius-xl: 40px;
+$radius-full: 999px;
+
+// Transitions
+$transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+$transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);

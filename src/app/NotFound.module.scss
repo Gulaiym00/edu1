@@ -1,0 +1,77 @@
+@use '@/styles/variables' as *;
+
+.page {
+  padding: 140px 0 80px;
+  min-height: 100vh;
+  background: $bg;
+}
+
+.card {
+  max-width: 520px;
+  margin: 0 auto;
+  text-align: center;
+  padding: $space-2xl;
+  background: $white;
+  border: 1px solid $border;
+  border-radius: $radius-xl;
+  box-shadow: 0 16px 40px rgba($primary-dark, 0.06);
+}
+
+.code {
+  font-family: $font-display;
+  font-size: 4rem;
+  font-weight: 700;
+  color: rgba($primary-light, 0.35);
+  line-height: 1;
+  margin-bottom: $space-md;
+}
+
+.title {
+  font-family: $font-display;
+  font-size: 1.75rem;
+  color: $text;
+  margin-bottom: $space-sm;
+}
+
+.text {
+  color: $text-muted;
+  line-height: 1.65;
+  margin-bottom: $space-xl;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-sm;
+  justify-content: center;
+}
+
+.btnPrimary,
+.btnGhost {
+  display: inline-flex;
+  padding: 12px 22px;
+  border-radius: $radius-full;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition: $transition;
+}
+
+.btnPrimary {
+  background: $primary;
+  color: $white;
+
+  &:hover {
+    background: $primary-dark;
+  }
+}
+
+.btnGhost {
+  border: 1.5px solid $border;
+  color: $text;
+
+  &:hover {
+    border-color: $primary;
+    color: $primary;
+  }
+}

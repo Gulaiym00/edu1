@@ -1,0 +1,599 @@
+@use '@/styles/variables' as *;
+
+.page {
+  padding: 140px 0 80px;
+  background: $bg;
+  min-height: 100vh;
+}
+
+.card {
+  background: $white;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  padding: $space-xl;
+}
+
+.eyebrow {
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $primary-light;
+  margin-bottom: $space-xs;
+  font-weight: 600;
+}
+
+.title {
+  font-family: $font-display;
+  font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+  color: $text;
+  margin-bottom: $space-sm;
+}
+
+.subtitle {
+  color: $text-muted;
+  margin-bottom: $space-lg;
+
+  strong {
+    color: $primary;
+  }
+}
+
+.alert {
+  padding: $space-md $space-lg;
+  border-radius: $radius-md;
+  background: $surface;
+  border: 1px solid $border;
+  color: $text-muted;
+}
+
+.alertDenied {
+  border-color: rgba(#dc2626, 0.3);
+  background: rgba(#dc2626, 0.06);
+  color: #b91c1c;
+}
+
+.alertHint {
+  margin-top: $space-sm;
+  font-size: 0.95rem;
+  color: $text-muted;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $space-md;
+  margin-bottom: $space-xl;
+
+  @media (max-width: $bp-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.statItem {
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: $space-md $space-lg;
+}
+
+.statLabel {
+  display: block;
+  font-size: 0.8125rem;
+  color: $text-muted;
+  margin-bottom: 4px;
+}
+
+.statValue {
+  font-family: $font-display;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: $primary;
+}
+
+.section {
+  margin-bottom: $space-xl;
+}
+
+.sectionTitle {
+  font-family: $font-display;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: $text;
+  margin-bottom: $space-xs;
+}
+
+.sectionHead {
+  margin-bottom: $space-md;
+}
+
+.sectionDesc {
+  margin: 0;
+  color: $text-muted;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.panel {
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: $space-lg;
+  background: $white;
+}
+
+.userList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+}
+
+.userItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-md;
+  padding: 10px 12px;
+  background: $surface;
+  border-radius: $radius-sm;
+  flex-wrap: wrap;
+}
+
+.userEmail {
+  font-weight: 500;
+  color: $text;
+}
+
+.userRole {
+  font-size: 0.8125rem;
+  color: $text-muted;
+}
+
+.teacherGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: $space-sm;
+}
+
+.teacherList {
+  list-style: none;
+  margin: $space-lg 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
+.teacherItem {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+  padding: $space-md;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  background: $white;
+  transition: $transition;
+
+  &:hover {
+    border-color: rgba($primary-light, 0.4);
+    box-shadow: 0 8px 20px rgba($primary-dark, 0.05);
+  }
+}
+
+.teacherInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.teacherName {
+  font-weight: 600;
+  color: $text;
+}
+
+.teacherRole {
+  font-size: 0.8125rem;
+  color: $text-muted;
+  margin-top: 2px;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: $space-sm;
+  margin-bottom: $space-md;
+}
+
+.formCard {
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  padding: $space-xl;
+  background: $white;
+  margin-bottom: $space-lg;
+  box-shadow: 0 8px 28px rgba($primary-dark, 0.04);
+}
+
+.formCardTeacher {
+  border-top: 3px solid $primary-light;
+}
+
+.formCardCourse {
+  border-top: 3px solid $accent;
+}
+
+.formCardHeader {
+  display: flex;
+  gap: $space-md;
+  align-items: flex-start;
+  margin-bottom: $space-lg;
+}
+
+.formCardIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: $radius-md;
+  background: $surface;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.formCardTitle {
+  font-family: $font-display;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: $text;
+  margin: 0 0 4px;
+}
+
+.formCardDesc {
+  margin: 0;
+  color: $text-muted;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.formSplit {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: $space-xl;
+  margin-bottom: $space-md;
+
+  @media (max-width: $bp-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.formFields {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.formField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.formFieldLabel {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: $text;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-md;
+
+  @media (max-width: $bp-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.uploadSide {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
+.uploadZone,
+.uploadZoneWide {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed $border;
+  border-radius: $radius-md;
+  background: $surface;
+  cursor: pointer;
+  overflow: hidden;
+  transition: $transition;
+
+  &:hover {
+    border-color: $primary-light;
+    background: rgba($primary-light, 0.06);
+  }
+}
+
+.uploadZone {
+  width: 100%;
+  aspect-ratio: 1;
+  max-width: 200px;
+  margin: 0 auto;
+}
+
+.uploadZoneWide {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+}
+
+.uploadInput {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.uploadPlaceholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: $space-md;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: $text;
+}
+
+.uploadIcon {
+  font-size: 1.75rem;
+}
+
+.uploadHint {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: $text-muted;
+}
+
+.uploadPreviewImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.uploadPreviewCover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fileName {
+  font-size: 0.75rem;
+  color: $text-muted;
+  word-break: break-all;
+  text-align: center;
+}
+
+.selectedTeacher {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  padding: $space-sm $space-md;
+  border-radius: $radius-sm;
+  background: rgba($primary, 0.08);
+  font-size: 0.875rem;
+  color: $text;
+
+  strong {
+    color: $primary;
+  }
+}
+
+.formActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-sm;
+  padding-top: $space-sm;
+}
+
+.listPanel {
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: $space-lg;
+  background: $surface;
+}
+
+.listPanelHead {
+  margin-bottom: $space-md;
+}
+
+.listPanelTitle {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: $text-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.emptyList {
+  margin: 0;
+  color: $text-muted;
+  font-size: 0.9375rem;
+}
+
+.input,
+.select,
+.fileInput {
+  width: 100%;
+  height: 42px;
+  border: 1px solid $border;
+  border-radius: $radius-sm;
+  padding: 0 12px;
+  font-size: 0.9375rem;
+  color: $text;
+  background: $white;
+  outline: none;
+  transition: $transition;
+
+  &:focus {
+    border-color: $primary;
+    box-shadow: 0 0 0 3px rgba($primary, 0.12);
+  }
+}
+
+.fileInput {
+  padding: 8px 12px;
+  height: auto;
+}
+
+.fileLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: $text;
+}
+
+.formError {
+  color: #dc2626;
+  font-size: 0.875rem;
+  margin-bottom: $space-sm;
+}
+
+.formSuccess {
+  color: #15803d;
+  font-size: 0.875rem;
+  margin-bottom: $space-sm;
+}
+
+.formHint {
+  color: $text-muted;
+  font-size: 0.8125rem;
+  margin-bottom: $space-sm;
+}
+
+.btnPrimary {
+  padding: 10px $space-lg;
+  background: $primary;
+  border: none;
+  border-radius: $radius-full;
+  color: $white;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: $transition;
+
+  &:hover:not(:disabled) {
+    background: $primary-dark;
+    transform: translateY(-1px);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.btnDanger {
+  padding: 6px 14px;
+  border: 1px solid rgba(#dc2626, 0.35);
+  border-radius: $radius-full;
+  background: rgba(#dc2626, 0.06);
+  color: #dc2626;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: $transition;
+
+  &:hover {
+    background: #dc2626;
+    color: $white;
+  }
+}
+
+.courseList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
+.courseItem {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+  padding: $space-sm;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  background: $surface;
+  flex-wrap: wrap;
+}
+
+.courseThumb {
+  width: 72px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: $radius-sm;
+  flex-shrink: 0;
+}
+
+.courseThumbPlaceholder {
+  width: 72px;
+  height: 54px;
+  border-radius: $radius-sm;
+  background: linear-gradient(135deg, rgba($primary, 0.15), rgba($primary-light, 0.25));
+  flex-shrink: 0;
+}
+
+.courseInfo {
+  flex: 1;
+  min-width: 160px;
+}
+
+.courseTitle {
+  font-weight: 600;
+  color: $text;
+  margin-bottom: 2px;
+}
+
+.courseMeta {
+  display: flex;
+  align-items: center;
+  gap: $space-xs;
+  flex-wrap: wrap;
+  font-size: 0.8125rem;
+  color: $text-muted;
+}
+
+.logoutRow {
+  margin-top: $space-xl;
+  padding-top: $space-lg;
+  border-top: 1px solid $border;
+}
+
+.btnLogout {
+  padding: 10px $space-lg;
+  border: 1px solid #dc2626;
+  border-radius: $radius-full;
+  background: transparent;
+  color: #dc2626;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: $transition;
+
+  &:hover {
+    background: rgba(#dc2626, 0.08);
+  }
+}

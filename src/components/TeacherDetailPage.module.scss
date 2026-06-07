@@ -1,0 +1,438 @@
+@use '@/styles/variables' as *;
+
+.page {
+  background: $bg;
+  min-height: 100vh;
+}
+
+.loading {
+  padding: 160px 0;
+  color: $text-muted;
+  text-align: center;
+}
+
+.hero {
+  padding: 140px 0 $space-2xl;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -140px;
+    width: 520px;
+    height: 520px;
+    background: radial-gradient(circle, rgba($primary-light, 0.14) 0%, transparent 70%);
+    pointer-events: none;
+  }
+}
+
+.backLink {
+  display: inline-flex;
+  color: $text-muted;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  margin-bottom: $space-lg;
+  transition: $transition;
+
+  &:hover {
+    color: $primary;
+  }
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: $space-2xl;
+  align-items: center;
+
+  @media (max-width: $bp-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: $radius-full;
+  background: rgba($primary-light, 0.12);
+  color: $primary;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: $space-md;
+}
+
+.name {
+  font-family: $font-display;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 700;
+  color: $text;
+  margin-bottom: $space-sm;
+  line-height: 1.15;
+}
+
+.role {
+  color: $primary;
+  font-weight: 600;
+  font-size: 1.0625rem;
+  margin-bottom: $space-lg;
+}
+
+.stats {
+  display: flex;
+  gap: $space-xl;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.statValue {
+  font-family: $font-display;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: $text;
+  line-height: 1;
+}
+
+.statLabel {
+  font-size: 0.875rem;
+  color: $text-muted;
+  margin-top: 4px;
+}
+
+.photoWrap {
+  display: flex;
+  justify-content: center;
+
+  @media (max-width: $bp-md) {
+    order: -1;
+  }
+}
+
+.photoRing {
+  padding: 5px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, $primary-light, $primary, $accent);
+}
+
+.photo {
+  width: 180px !important;
+  height: 180px !important;
+  border: 4px solid $white;
+  border-radius: 50%;
+}
+
+.about {
+  padding: $space-2xl 0 $space-3xl;
+}
+
+.aboutGrid {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: $space-2xl;
+
+  @media (max-width: $bp-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sectionTitle {
+  font-family: $font-display;
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  font-weight: 700;
+  color: $text;
+  margin-bottom: $space-md;
+}
+
+.paragraph {
+  color: $text-muted;
+  line-height: 1.8;
+  margin: 0 0 $space-md;
+  font-size: 1rem;
+}
+
+.quote {
+  margin: $space-lg 0 0;
+  padding: $space-lg $space-xl;
+  border-radius: $radius-md;
+  background: $surface;
+  border-left: 4px solid $primary;
+  color: $text;
+  font-family: $font-display;
+  font-style: italic;
+  line-height: 1.65;
+}
+
+.aboutAside {
+  background: $white;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  padding: $space-lg;
+  height: fit-content;
+}
+
+.asideTitle {
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: $text-muted;
+  margin-bottom: $space-md;
+}
+
+.tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-sm;
+}
+
+.tag {
+  padding: 6px 12px;
+  border-radius: $radius-full;
+  background: rgba($primary, 0.08);
+  color: $primary;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.courses {
+  padding: $space-2xl 0 $space-3xl;
+  background: $surface;
+}
+
+.sectionHead {
+  max-width: 640px;
+  margin-bottom: $space-xl;
+}
+
+.sectionDesc {
+  color: $text-muted;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.courseGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: $space-lg;
+}
+
+.courseCard {
+  background: $white;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  text-decoration: none;
+  transition: $transition;
+
+  &:hover {
+    border-color: rgba($primary-light, 0.45);
+    box-shadow: 0 12px 36px rgba($primary, 0.08);
+    transform: translateY(-3px);
+  }
+}
+
+.courseCover {
+  position: relative;
+  height: 160px;
+  overflow: hidden;
+}
+
+.courseImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.coursePlaceholder {
+  width: 100%;
+  height: 100%;
+
+  &--1 { background: linear-gradient(135deg, #1b4332, #40916c); }
+  &--2 { background: linear-gradient(135deg, #1d3557, #457b9d); }
+  &--3 { background: linear-gradient(135deg, #bc6c25, #dda15e); }
+  &--4 { background: linear-gradient(135deg, #6a4c93, #c77dff); }
+  &--5 { background: linear-gradient(135deg, #9b2226, #ae2012); }
+  &--6 { background: linear-gradient(135deg, #2d6a4f, #52b788); }
+}
+
+.courseBadge {
+  position: absolute;
+  top: $space-sm;
+  left: $space-sm;
+  padding: 4px 10px;
+  border-radius: $radius-full;
+  background: rgba($white, 0.92);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: $text;
+}
+
+.courseBody {
+  padding: $space-lg;
+}
+
+.courseCategory {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: $primary;
+  margin-bottom: $space-xs;
+}
+
+.courseTitle {
+  font-family: $font-display;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: $text;
+  margin-bottom: $space-sm;
+  line-height: 1.35;
+}
+
+.courseMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.8125rem;
+  color: $text-muted;
+}
+
+.emptyCourses {
+  text-align: center;
+  padding: $space-2xl;
+  background: $white;
+  border: 1px dashed $border;
+  border-radius: $radius-lg;
+  color: $text-muted;
+
+  p {
+    margin: 0 0 $space-md;
+  }
+}
+
+.btnOutline {
+  display: inline-flex;
+  padding: 10px 20px;
+  border-radius: $radius-full;
+  border: 1px solid $primary;
+  color: $primary;
+  font-weight: 600;
+  text-decoration: none;
+  transition: $transition;
+
+  &:hover {
+    background: rgba($primary, 0.08);
+  }
+}
+
+.others {
+  padding: $space-2xl 0 $space-3xl;
+}
+
+.othersGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-md;
+  margin-top: $space-lg;
+
+  @media (max-width: $bp-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.otherCard {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+  padding: $space-md $space-lg;
+  background: $white;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  text-decoration: none;
+  transition: $transition;
+
+  &:hover {
+    border-color: rgba($primary-light, 0.45);
+    box-shadow: 0 8px 24px rgba($primary, 0.06);
+  }
+}
+
+.otherName {
+  display: block;
+  font-weight: 600;
+  color: $text;
+}
+
+.otherRole {
+  display: block;
+  font-size: 0.8125rem;
+  color: $text-muted;
+}
+
+.otherAction {
+  margin-left: auto;
+  color: $primary;
+  font-weight: 700;
+}
+
+.cta {
+  padding: $space-3xl 0 $space-4xl;
+}
+
+.ctaInner {
+  border-radius: $radius-xl;
+  padding: $space-2xl $space-3xl;
+  background: linear-gradient(135deg, rgba($primary-dark, 0.97), rgba($primary, 0.95));
+  color: $white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-xl;
+  flex-wrap: wrap;
+
+  @media (max-width: $bp-md) {
+    padding: $space-xl;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.ctaTitle {
+  font-family: $font-display;
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+  font-weight: 700;
+  margin-bottom: $space-sm;
+}
+
+.ctaText {
+  margin: 0;
+  color: rgba($white, 0.82);
+  line-height: 1.65;
+  max-width: 480px;
+}
+
+.btnPrimary {
+  display: inline-flex;
+  padding: 12px 22px;
+  border-radius: $radius-full;
+  background: $white;
+  color: $primary-dark;
+  font-weight: 600;
+  text-decoration: none;
+  transition: $transition;
+  flex-shrink: 0;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  }
+}

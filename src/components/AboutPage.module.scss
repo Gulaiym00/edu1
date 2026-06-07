@@ -1,0 +1,656 @@
+@use '@/styles/variables' as *;
+
+.page {
+  background: $bg;
+  min-height: 100vh;
+}
+
+// ── Hero ──────────────────────────────────────────────
+.hero {
+  position: relative;
+  padding: 140px 0 $space-3xl;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -120px;
+    right: -160px;
+    width: 560px;
+    height: 560px;
+    background: radial-gradient(circle, rgba($primary-light, 0.14) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: -80px;
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, rgba($accent, 0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+}
+
+.heroInner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: $space-2xl;
+  align-items: center;
+
+  @media (max-width: $bp-lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.heroBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-sm;
+  padding: 6px 14px 6px 8px;
+  background: rgba($primary-light, 0.12);
+  border: 1px solid rgba($primary-light, 0.25);
+  border-radius: $radius-full;
+  margin-bottom: $space-lg;
+
+  span {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: $primary;
+  }
+}
+
+.heroBadgeDot {
+  width: 8px;
+  height: 8px;
+  background: $primary-light;
+  border-radius: 50%;
+}
+
+.eyebrow {
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: $primary-light;
+  margin-bottom: $space-sm;
+  font-weight: 600;
+}
+
+.title {
+  font-family: $font-display;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: $text;
+  margin-bottom: $space-md;
+  line-height: 1.15;
+
+  em {
+    font-style: italic;
+    color: $primary;
+  }
+}
+
+.lead {
+  color: $text-muted;
+  max-width: 560px;
+  margin-bottom: $space-xl;
+  line-height: 1.75;
+  font-size: 1.0625rem;
+}
+
+.heroPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-sm;
+}
+
+.pill {
+  padding: 8px 16px;
+  border-radius: $radius-full;
+  background: $white;
+  border: 1px solid $border;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: $text;
+}
+
+.heroVisual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-md;
+
+  @media (max-width: $bp-lg) {
+    max-width: 440px;
+  }
+}
+
+.heroCard {
+  background: $white;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  padding: $space-lg;
+  transition: $transition;
+
+  &:hover {
+    border-color: rgba($primary-light, 0.4);
+    box-shadow: 0 12px 32px rgba($primary, 0.08);
+    transform: translateY(-2px);
+  }
+
+  &Highlight {
+    grid-row: span 2;
+    background: linear-gradient(145deg, $primary-dark, $primary);
+    border-color: transparent;
+    color: $white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    &:hover {
+      border-color: transparent;
+      box-shadow: 0 16px 40px rgba($primary-dark, 0.25);
+    }
+  }
+}
+
+.heroCardEmoji {
+  font-size: 1.75rem;
+  margin-bottom: $space-sm;
+}
+
+.heroCardNum {
+  font-family: $font-display;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.heroCardLabel {
+  font-size: 0.875rem;
+  color: $text-muted;
+}
+
+.heroCardHighlight .heroCardLabel {
+  color: rgba($white, 0.75);
+}
+
+.heroCardHighlight .heroCardNum {
+  color: $white;
+}
+
+// ── Sections ──────────────────────────────────────────
+.section {
+  padding: $space-3xl 0;
+}
+
+.sectionAlt {
+  background: $surface;
+}
+
+.sectionHeader {
+  max-width: 640px;
+  margin-bottom: $space-2xl;
+}
+
+.sectionTitle {
+  font-family: $font-display;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 700;
+  margin-bottom: $space-sm;
+  color: $text;
+}
+
+.sectionDesc {
+  color: $text-muted;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.aboutGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-xl;
+
+  @media (max-width: $bp-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.textBlock {
+  color: $text-muted;
+  line-height: 1.75;
+  margin: 0 0 $space-md;
+  font-size: 1rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.highlightBox {
+  background: $white;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  padding: $space-xl;
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.highlightItem {
+  display: flex;
+  gap: $space-md;
+  align-items: flex-start;
+}
+
+.highlightIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: $radius-md;
+  background: rgba($primary-light, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.highlightTitle {
+  font-family: $font-display;
+  font-size: 1rem;
+  font-weight: 600;
+  color: $text;
+  margin-bottom: 2px;
+}
+
+.highlightText {
+  margin: 0;
+  font-size: 0.9rem;
+  color: $text-muted;
+  line-height: 1.55;
+}
+
+// ── Founder ─────────────────────────────────────────
+.founderWrap {
+  padding: $space-3xl 0;
+}
+
+.founderCard {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: $space-2xl;
+  align-items: start;
+  border-radius: $radius-xl;
+  padding: $space-2xl;
+  background: $white;
+  border: 1px solid $border;
+  box-shadow: 0 20px 60px rgba($primary-dark, 0.07);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, $primary, $primary-light, $accent);
+  }
+
+  @media (max-width: $bp-md) {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: $space-xl;
+  }
+}
+
+.founderAside {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-md;
+
+  @media (max-width: $bp-md) {
+    margin: 0 auto;
+  }
+}
+
+.founderPhotoRing {
+  padding: 4px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, $primary-light, $primary, $accent);
+}
+
+.founderPhoto {
+  width: 140px !important;
+  height: 140px !important;
+  border: 3px solid $white;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.founderBadge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: $radius-full;
+  background: rgba($primary, 0.1);
+  color: $primary;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.founderName {
+  font-family: $font-display;
+  font-size: 1.625rem;
+  font-weight: 700;
+  margin: 0;
+  color: $text;
+}
+
+.founderRole {
+  color: $primary;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  margin: 0;
+}
+
+.founderBody {
+  min-width: 0;
+}
+
+.founderBio {
+  color: $text-muted;
+  line-height: 1.75;
+  margin: 0 0 $space-md;
+  font-size: 0.9875rem;
+}
+
+.founderQuote {
+  margin: $space-lg 0 0;
+  padding: $space-lg $space-xl;
+  border-radius: $radius-md;
+  background: $surface;
+  border-left: 4px solid $primary;
+  color: $text;
+  font-family: $font-display;
+  font-size: 1.0625rem;
+  font-style: italic;
+  line-height: 1.65;
+}
+
+// ── Timeline ────────────────────────────────────────
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 0;
+  max-width: 720px;
+  padding-left: $space-xl;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, $primary-light, rgba($primary-light, 0.2));
+    border-radius: 2px;
+  }
+}
+
+.timelineItem {
+  position: relative;
+  padding: 0 0 $space-xl $space-lg;
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: calc(-1 * #{$space-xl} + 3px);
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: $white;
+    border: 3px solid $primary;
+    box-shadow: 0 0 0 4px rgba($primary-light, 0.2);
+  }
+}
+
+.timelineYear {
+  display: inline-block;
+  font-family: $font-display;
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: $primary;
+  margin-bottom: 6px;
+}
+
+.timelineText {
+  margin: 0;
+  color: $text-muted;
+  line-height: 1.65;
+  font-size: 0.9875rem;
+}
+
+// ── Stats band ──────────────────────────────────────
+.statsBand {
+  background: linear-gradient(135deg, $primary-dark 0%, $primary 55%, #40916c 100%);
+  padding: $space-2xl 0;
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba($white, 0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $space-lg;
+  position: relative;
+  z-index: 1;
+
+  @media (max-width: $bp-md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 400px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stat {
+  text-align: center;
+  padding: $space-md;
+}
+
+.statValue {
+  display: block;
+  font-family: $font-display;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+  color: $white;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.statLabel {
+  color: rgba($white, 0.75);
+  font-size: 0.875rem;
+}
+
+// ── Values ──────────────────────────────────────────
+.valuesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $space-lg;
+
+  @media (max-width: $bp-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.valueCard {
+  background: $white;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  padding: $space-xl;
+  transition: $transition;
+
+  &:hover {
+    border-color: rgba($primary-light, 0.45);
+    box-shadow: 0 12px 36px rgba($primary, 0.08);
+    transform: translateY(-3px);
+
+    .valueIcon {
+      background: $primary;
+      transform: scale(1.08) rotate(-4deg);
+    }
+  }
+}
+
+.valueIcon {
+  width: 52px;
+  height: 52px;
+  border-radius: $radius-md;
+  background: rgba($primary-light, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: $space-md;
+  transition: $transition;
+}
+
+.valueTitle {
+  font-family: $font-display;
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: $space-xs;
+  color: $text;
+}
+
+.valueText {
+  margin: 0;
+  color: $text-muted;
+  line-height: 1.65;
+  font-size: 0.9375rem;
+}
+
+// ── CTA ─────────────────────────────────────────────
+.cta {
+  padding: $space-3xl 0 $space-4xl;
+}
+
+.ctaInner {
+  border-radius: $radius-xl;
+  padding: $space-2xl $space-3xl;
+  background: linear-gradient(135deg, rgba($primary-dark, 0.97), rgba($primary, 0.95));
+  color: $white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-xl;
+  flex-wrap: wrap;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    bottom: -40px;
+    right: -40px;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba($accent, 0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  @media (max-width: $bp-md) {
+    padding: $space-xl;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.ctaContent {
+  position: relative;
+  z-index: 1;
+  max-width: 520px;
+}
+
+.ctaTitle {
+  font-family: $font-display;
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  font-weight: 700;
+  margin-bottom: $space-sm;
+}
+
+.ctaText {
+  margin: 0;
+  color: rgba($white, 0.82);
+  line-height: 1.65;
+  font-size: 0.9875rem;
+}
+
+.ctaActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-sm;
+  position: relative;
+  z-index: 1;
+}
+
+.btnPrimary,
+.btnGhost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: $radius-full;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition: $transition;
+}
+
+.btnPrimary {
+  background: $white;
+  color: $primary-dark;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.btnGhost {
+  background: transparent;
+  color: $white;
+  border: 1px solid rgba($white, 0.35);
+
+  &:hover {
+    background: rgba($white, 0.1);
+    border-color: rgba($white, 0.55);
+  }
+}

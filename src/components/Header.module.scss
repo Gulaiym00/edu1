@@ -1,0 +1,483 @@
+@use '@/styles/variables' as *;
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: $space-md $space-xl;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: $transition;
+  background: rgba($bg, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+
+  &.scrolled {
+    border-color: $border;
+    box-shadow: 0 4px 24px rgba($primary-dark, 0.06);
+  }
+
+  @media (max-width: $bp-md) {
+    padding: $space-md;
+  }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+
+  &__mark {
+    width: 40px;
+    height: 40px;
+    background: $primary;
+    border-radius: $radius-sm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    svg {
+      width: 22px;
+      height: 22px;
+      fill: $white;
+    }
+  }
+
+  &__text {
+    font-family: $font-display;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: $text;
+
+    span {
+      color: $primary-light;
+    }
+  }
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: $space-xl;
+
+  @media (max-width: $bp-lg) {
+    display: none;
+  }
+
+  &__link {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: $text-muted;
+    transition: $transition;
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: $primary-light;
+      transition: $transition;
+      border-radius: $radius-full;
+    }
+
+    &:hover {
+      color: $primary;
+
+      &::after {
+        width: 100%;
+      }
+    }
+  }
+
+  &__linkActive {
+    color: $primary;
+
+    &::after {
+      width: 100%;
+    }
+  }
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+
+  @media (max-width: $bp-sm) {
+    gap: $space-sm;
+  }
+}
+
+.btnOutline {
+  padding: 10px $space-lg;
+  border: 1.5px solid $border;
+  border-radius: $radius-full;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: $text;
+  transition: $transition;
+  background: transparent;
+
+  &:hover {
+    border-color: $primary;
+    color: $primary;
+  }
+
+  @media (max-width: $bp-sm) {
+    display: none;
+  }
+}
+
+.btnPrimary {
+  padding: 10px $space-lg;
+  background: $primary;
+  border-radius: $radius-full;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: $white;
+  transition: $transition;
+
+  &:hover {
+    background: $primary-dark;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba($primary, 0.3);
+  }
+}
+
+.userIconBtn {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid $border;
+  border-radius: $radius-full;
+  background: $white;
+  color: $text;
+  transition: $transition;
+  cursor: pointer;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &:hover {
+    border-color: $primary;
+    color: $primary;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba($primary, 0.15);
+  }
+}
+
+.userIconBtnActive {
+  border-color: $primary;
+  color: $primary;
+  background: rgba($primary, 0.08);
+}
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba($primary-dark, 0.45);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $space-md;
+}
+
+.modal {
+  position: relative;
+  width: min(520px, 100%);
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  background: $white;
+  border-radius: $radius-lg;
+  border: 1px solid $border;
+  box-shadow: 0 24px 48px rgba($primary-dark, 0.18);
+  padding: $space-xl;
+}
+
+.modalTitle {
+  font-family: $font-display;
+  font-size: 1.35rem;
+  color: $text;
+  margin-bottom: $space-sm;
+}
+
+.modalText {
+  color: $text-muted;
+  margin-bottom: $space-sm;
+  line-height: 1.55;
+}
+
+.modalHint {
+  margin-bottom: $space-md;
+  font-size: 0.82rem;
+  color: $text-muted;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-xs;
+}
+
+.modalHintBtn {
+  border: 1px solid $border;
+  background: $surface;
+  color: $primary;
+  border-radius: $radius-sm;
+  padding: 2px 8px;
+  font-size: 0.78rem;
+  cursor: pointer;
+
+  &:hover {
+    border-color: $primary;
+  }
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: $space-sm;
+}
+
+.authTabs {
+  display: inline-flex;
+  background: $surface;
+  border-radius: $radius-full;
+  padding: 4px;
+  margin-bottom: $space-md;
+  gap: 4px;
+}
+
+.authTab {
+  border: none;
+  background: transparent;
+  color: $text-muted;
+  padding: 8px 14px;
+  border-radius: $radius-full;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.authTabActive {
+  background: $white;
+  color: $primary;
+  box-shadow: 0 2px 6px rgba($primary-dark, 0.08);
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: $space-sm;
+}
+
+.formLabel {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: $text;
+}
+
+.formInput {
+  height: 42px;
+  border: 1px solid $border;
+  border-radius: $radius-sm;
+  padding: 0 12px;
+  font-size: 0.95rem;
+  color: $text;
+  outline: none;
+
+  &:focus {
+    border-color: $primary;
+    box-shadow: 0 0 0 3px rgba($primary, 0.15);
+  }
+}
+
+.formError {
+  color: #dc2626;
+  font-size: 0.85rem;
+  margin: 2px 0 $space-sm;
+}
+
+.modalButtonSecondary,
+.modalButtonPrimary {
+  border: 1.5px solid transparent;
+  border-radius: $radius-full;
+  padding: 10px $space-md;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: $transition;
+  cursor: pointer;
+}
+
+.modalButtonSecondary {
+  border-color: $border;
+  color: $text;
+  background: transparent;
+
+  &:hover {
+    border-color: $primary;
+    color: $primary;
+  }
+}
+
+.modalButtonPrimary {
+  background: $primary;
+  color: $white;
+
+  &:hover:not(:disabled) {
+    background: $primary-dark;
+  }
+
+  &:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+}
+
+.menuBtn {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border: 1.5px solid $border;
+  border-radius: $radius-sm;
+  background: $white;
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0;
+  transition: $transition;
+
+  span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: $text;
+    border-radius: 2px;
+    transition: $transition;
+  }
+
+  @media (max-width: $bp-lg) {
+    display: inline-flex;
+  }
+
+  &:hover {
+    border-color: $primary;
+  }
+}
+
+.menuBtnOpen {
+  span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  span:nth-child(2) {
+    opacity: 0;
+  }
+
+  span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+}
+
+.mobileOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  background: rgba($primary-dark, 0.35);
+  backdrop-filter: blur(4px);
+}
+
+.mobileNav {
+  position: fixed;
+  top: 72px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: $bg;
+  padding: $space-lg $space-md $space-2xl;
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+  overflow-y: auto;
+}
+
+.mobileNavLink {
+  display: block;
+  padding: 14px $space-md;
+  border-radius: $radius-md;
+  font-size: 1rem;
+  font-weight: 600;
+  color: $text;
+  text-decoration: none;
+  transition: $transition;
+
+  &:hover {
+    background: $surface;
+    color: $primary;
+  }
+}
+
+.mobileNavLinkActive {
+  background: rgba($primary, 0.1);
+  color: $primary;
+}
+
+.mobileNavActions {
+  margin-top: auto;
+  padding-top: $space-lg;
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
+.mobileNavBtnPrimary,
+.mobileNavBtnGhost {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px $space-lg;
+  border-radius: $radius-full;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: $transition;
+}
+
+.mobileNavBtnPrimary {
+  background: $primary;
+  color: $white;
+
+  &:hover {
+    background: $primary-dark;
+  }
+}
+
+.mobileNavBtnGhost {
+  background: transparent;
+  border: 1.5px solid $border;
+  color: $text;
+
+  &:hover {
+    border-color: $primary;
+    color: $primary;
+  }
+}
